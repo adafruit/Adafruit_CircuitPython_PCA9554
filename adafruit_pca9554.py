@@ -156,7 +156,8 @@ class DigitalInOut:
         pull-down resistors are NOT supported!
         """
         self.direction = digitalio.Direction.INPUT
-        self.pull = pull
+        if pull is not None:
+            self.pull = pull
 
     @property
     def value(self) -> bool:
@@ -175,7 +176,7 @@ class DigitalInOut:
         Setting a pin to OUTPUT drives it low, setting it to
         an INPUT enables the light pullup.
         """
-        pinmode = self._pcf.get_pin_mode(self._pin, True)
+        pinmode = self._pcf.get_pin_mode(self._pin)
         return digitalio.Direction.INPUT if pinmode else digitalio.Direction.OUTPUT
 
     @direction.setter
